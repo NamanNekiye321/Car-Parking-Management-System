@@ -36,28 +36,30 @@
 
       <div class="recent-bookings">
         <h2>Recent Bookings</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Parking Lot</th>
-              <th>Slot Number</th>
-              <th>Vehicle Number</th>
-              <th>Booking Time</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            {% for booking in recent_bookings %}
+        <div class="table-container">
+          <table>
+            <thead>
               <tr>
-                <td>{{ booking['location_name'] }}</td>
-                <td>{{ booking['slot_number'] }}</td>
-                <td>{{ booking['vehicle_number'] }}</td>
-                <td>{{ booking['booking_time'] }}</td>
-                <td>{{ booking['status'] }}</td>
+                <th>Parking Lot</th>
+                <th>Slot Number</th>
+                <th>Vehicle Number</th>
+                <th>Booking Time</th>
+                <th>Status</th>
               </tr>
-            {% endfor %}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {% for booking in recent_bookings %}
+                <tr>
+                  <td><strong>{{ booking['location_name'] }}</strong></td>
+                  <td>#{{ booking['slot_number'] }}</td>
+                  <td><code>{{ booking['vehicle_number'] }}</code></td>
+                  <td>{{ booking['booking_time'] }}</td>
+                  <td><span class="status-badge status-{{ booking['status'] }}">{{ booking['status'] }}</span></td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
       </div>
 
     </div>

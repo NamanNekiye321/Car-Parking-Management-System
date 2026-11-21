@@ -20,7 +20,6 @@ document.addEventListener('DOMContentLoaded', function() {
       </button>
       <span class="mobile-topbar-title">${titleText}</span>
     </div>
-    <span class="mobile-topbar-badge">Menu ☰</span>
   `;
 
   // 2. Create Backdrop Overlay
@@ -43,7 +42,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
   // Toggle handlers
   const hamburger = topbar.querySelector('.mobile-hamburger-btn');
-  const badge = topbar.querySelector('.mobile-topbar-badge');
 
   function openDrawer() {
     sidebar.classList.add('active');
@@ -58,7 +56,6 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 
   if (hamburger) hamburger.addEventListener('click', openDrawer);
-  if (badge) badge.addEventListener('click', openDrawer);
   overlay.addEventListener('click', closeDrawer);
 
   // Close drawer when a navigation link is clicked
