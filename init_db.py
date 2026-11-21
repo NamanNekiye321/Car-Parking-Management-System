@@ -31,19 +31,31 @@ def init_mysql():
         password = os.environ.get('MYSQL_PASSWORD', '')
         dbname = os.environ.get('MYSQL_DB', 'car_parking_db')
     
-    print(f"Connecting to MySQL server at {host}:{port} as user '{user}'...")
+    print(f"Connecting to MySQL server at {host}:{port} for database '{dbname}'...")
     
-    # 1. Connect without database to ensure DB exists
-    conn = mysql.connector.connect(
-        host=host,
-        port=port,
-        user=user,
-        password=password
-    )
-    cursor = conn.cursor()
-    cursor.execute(f"CREATE DATABASE IF NOT EXISTS {dbname} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;")
-    cursor.execute(f"USE {dbname};")
-    print(f"Database '{dbname}' selected/created.")
+    # 1. Connect to database directly, or create if not present
+    try:
+        conn = mysql.connector.connect(
+            host=host,
+            port=port,
+            user=user,
+            password=password,
+            database=dbname
+        )
+        cursor = conn.cursor()
+        print(f"Connected to database '{dbname}'.")
+    except Exception as e:
+        print(f"Direct connection failed ({e}), attempting to create database...")
+        conn = mysql.connector.connect(
+            host=host,
+            port=port,
+            user=user,
+            password=password
+        )
+        cursor = conn.cursor()
+        cursor.execute(f"CREATE DATABASE IF NOT EXISTS {dbname} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;")
+        cursor.execute(f"USE {dbname};")
+        print(f"Database '{dbname}' selected/created.")
     
     # 2. Read and execute schema_mysql.sql
     schema_path = os.path.join(os.path.dirname(__file__), 'schema_mysql.sql')
