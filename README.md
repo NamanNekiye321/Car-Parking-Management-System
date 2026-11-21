@@ -36,8 +36,8 @@ Follow these steps to establish the environment and connect to your local MySQL 
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/flatcircle/car-parking-management-system.git
-cd car-parking-management-system
+git clone https://github.com/NamanNekiye321/Car-Parking-Management-System.git
+cd Car-Parking-Management-System
 ```
 
 ### 2. Install Python Dependencies
