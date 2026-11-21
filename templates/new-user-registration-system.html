@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration - Vehicle Parking App</title>
+  
+  <!-- External CSS Links -->
+  <link href="{{ url_for('static', filename='css/login.css') }}" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/new-user-registration-system.css') }}" rel="stylesheet">
+  <style>
+    .alert-error {
+      background: rgba(255,80,80,0.15);
+      border: 1px solid rgba(255,80,80,0.5);
+      color: #ff6b6b;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+    .alert-success {
+      background: rgba(80,255,140,0.15);
+      border: 1px solid rgba(80,255,140,0.4);
+      color: #50fa7b;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-container">
+    <h2 class="login-title">User Registration - Vehicle Parking App</h2>
+
+    {% if error_message %}
+      <div class="alert-error">{{ error_message }}</div>
+    {% endif %}
+
+    <!-- Registration Form -->
+    <form action="{{ url_for('register_user') }}" method="POST">
+      <div class="mb-3">
+        <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" value="{{ (form_data or {}).get('email', '') }}" required>
+      </div>
+      <div class="mb-3">
+        <input type="text" class="form-control" id="username" name="username" placeholder="Username" value="{{ (form_data or {}).get('username', '') }}" {% if error_message and not (form_data or {}).get('username') %}autofocus{% endif %} required>
+      </div>
+      <div class="mb-3">
+        <input type="password" class="form-control" id="password" name="password" placeholder="Password" value="{{ (form_data or {}).get('password', '') }}" required>
+      </div>
+      <div class="mb-3">
+        <input type="text" class="form-control" id="fullname" name="fullname" placeholder="Full Name" value="{{ (form_data or {}).get('fullname', '') }}" required>
+      </div>
+      <div class="mb-3">
+        <input type="text" class="form-control" id="address" name="address" placeholder="Address" value="{{ (form_data or {}).get('address', '') }}" required>
+      </div>
+      <div class="mb-3">
+        <input type="text" class="form-control" id="pincode" name="pincode" placeholder="Pincode (6 digits)" value="{{ (form_data or {}).get('pincode', '') }}" required>
+      </div>
+      <button type="submit" name="action" value="register" class="btn-register">Register</button>
+
+    </form>
+    
+    <!-- Back to Login -->
+    <div class="back-button">
+      <a href="{{ url_for('login') }}">Back to Login</a>
+    </div>
+  </div>
+
+</body>
+
+</html>

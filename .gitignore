@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+ENV/
+
+# Environment and sensitive files
+.env
+.DS_Store
+
+# Logs
+*.log
+
+# Private documentation folders
+documents/
+car-parking-documents-final/
+Car_Parking_System_Project_Overview.pdf
+context.txt

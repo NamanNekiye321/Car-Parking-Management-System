@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>User Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/user-booking.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="user-booking">
+    <div class="sidebar">
+      <h2>User Dashboard</h2>
+      <a href="{{ url_for('user_booking', username=user['username']) }}">Home</a>
+      <a href="{{ url_for('user_booking_history', username=user['username']) }}">Booking History</a>
+      <a href="{{ url_for('user_profile', username=user['username']) }}">Profile</a>
+      <a href="{{ url_for('user_summery', username=user['username']) }}">Summary</a>
+      <a href="{{ url_for('user_logout') }}">Logout</a>
+    </div>
+
+    <div class="main-content">
+      <h1>Good to see you, {{ user['fullname'].split()[0] }}! Time to roll into your space.</h1>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash-messages" style="margin-bottom: 20px;">
+            {% for category, message in messages %}
+              <div class="alert alert-{{ category }}" style="padding: 12px 16px; border-radius: 8px; margin-bottom: 10px; font-weight: 500; font-size: 14px; {% if category == 'success' %}background: rgba(16, 185, 129, 0.15); border: 1px solid rgba(16, 185, 129, 0.4); color: #059669;{% else %}background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); color: #dc2626;{% endif %}">
+                {{ message }}
+              </div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <!-- Search Bar for Filtering -->
+      <form action="{{ url_for('user_booking', username=user['username']) }}" method="GET" class="search-form">
+        <div class="search-container">
+          <input type="text" name="search" id="search-input" placeholder="Search by Mall name, Location, or PIN code">
+          <button type="submit" id="search-button">Search</button>
+        </div>
+      </form>
+
+      <!-- Display error message if available -->
+      {% if error_message %}
+        <div class="error-message">
+          <p style="color: red;">{{ error_message }}</p>
+        </div>
+      {% endif %}
+
+      {% for lot, slots in lots %}
+        <div class="parking-lot">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <h2>{{ lot[1] }} (Location: {{ lot[2] }})</h2>
+            <div style="background: #38bdf8; color: #000; font-weight: 700; padding: 6px 16px; border-radius: 20px; font-size: 15px;">
+              🏷️ Rate: ₹{{ lot[4] }}/hr
+            </div>
+          </div>
+          <p><strong>Maximum Slots:</strong> {{ lot[5] }} | <strong>Pin Code:</strong> {{ lot[3] }}</p>
+
+          <div class="slots">
+            {% for slot in slots %}
+              <div class="slot {% if slot[2] == 'booked' %}booked{% else %}available{% endif %}">
+                <h3 style="margin-bottom: 8px;">Slot #{{ slot[1] }}</h3>
+                <p style="font-size: 13px; color: #22c55e; font-weight: 600; margin-bottom: 8px;">Price: ₹{{ lot[4] }}/hr</p>
+
+                {% if slot[2] == 'available' %}
+                  <form action="{{ url_for('book_slot_user', lot_id=lot[0], slot_id=slot[1]) }}" method="POST" class="booking-inputs">
+                    <div style="margin-bottom: 6px; text-align: left;">
+                      <label style="font-size: 11px; font-weight: 600; color: #475569; display: block;">Driver Name:</label>
+                      <input type="text" name="driver_name" value="{{ user['fullname'] }}" required placeholder="Driver Name" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; margin-top: 2px;">
+                    </div>
+
+                    <div style="margin-bottom: 6px; text-align: left;">
+                      <label style="font-size: 11px; font-weight: 600; color: #475569; display: block;">Car Model:</label>
+                      <input type="text" name="car_model" required placeholder="e.g. Creta, Swift" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; margin-top: 2px;">
+                    </div>
+
+                    <div style="margin-bottom: 8px; text-align: left;">
+                      <label style="font-size: 11px; font-weight: 600; color: #475569; display: block;">Vehicle Number:</label>
+                      <input type="text" name="vehicle_number" required placeholder="e.g. MP09 AB 1234" style="width: 100%; padding: 6px 8px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 12px; margin-top: 2px;">
+                    </div>
+
+                    <button type="submit" style="width: 100%; padding: 8px; font-weight: 600;">Confirm Booking</button>
+                  </form>
+                {% else %}
+                  <p style="color: #ef4444; font-weight: 700; margin: 10px 0;"><em>Booked</em></p>
+                  {% for booking in bookings if booking['slot_id'] == slot[0] and booking['status'] == 'booked' %}
+                    <a href="{{ url_for('unbook_receipt', booking_id=booking['id']) }}" class="cancel-button">Cancel</a>
+                  {% endfor %}
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2025 Vehicle Parking App | Designed with 💙
+  </div>
+</body>
+</html>
