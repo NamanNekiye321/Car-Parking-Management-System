@@ -175,46 +175,96 @@ html, body {
   box-shadow: 0 0 12px rgba(44, 62, 80, 0.4);
 }
 
+/* Table Container & Horizontal Scrolling */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 15px;
+  margin-bottom: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.table-container::-webkit-scrollbar {
+  height: 8px;
+}
+.table-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+.table-container::-webkit-scrollbar-thumb {
+  background: rgba(44, 62, 80, 0.35);
+  border-radius: 4px;
+}
+.table-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(44, 62, 80, 0.6);
+}
+
 /* Table Styling */
 table {
   width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin-top: 20px;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  font-size: 15px;
-  table-layout: auto;
+  min-width: 880px;
+  border-collapse: collapse;
+  font-size: 14.5px;
 }
 
 /* Table Header */
 table th {
-  background-color: rgba(44, 62, 80, 0.9); /* Dark navy with transparency */
+  background-color: rgba(44, 62, 80, 0.95);
   color: #ffffff;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 600;
   text-align: left;
-  padding: 14px 18px;
+  padding: 14px 16px;
   letter-spacing: 0.5px;
   text-transform: uppercase;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
   white-space: nowrap;
 }
 
 /* Table Body */
 table td {
-  background-color: rgba(255, 255, 255, 0.7); /* White with transparency */
   color: #2c3e50;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 500;
-  padding: 12px 18px;
-  letter-spacing: 0.3px;
-  line-height: 1.6;
+  padding: 13px 16px;
+  letter-spacing: 0.2px;
+  line-height: 1.5;
   vertical-align: middle;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
   text-align: left;
-  word-wrap: break-word;
+  white-space: nowrap;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.status-booked {
+  background-color: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-unbooked {
+  background-color: #f1f5f9;
+  color: #475569;
+}
+
+code {
+  font-family: monospace;
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+  color: #0f172a;
 }
 
 /* Alternate row color */
