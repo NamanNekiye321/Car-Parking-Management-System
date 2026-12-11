@@ -176,6 +176,8 @@ def admin_users():
 
     return render_template('admin-user.html', active_bookings=active_bookings, past_bookings=past_bookings, query=query)
 
+
+
 @app.route('/register_user', methods=['GET', 'POST'])
 def register_user():
     if request.method == 'POST':
@@ -230,6 +232,8 @@ def register_user():
     session.pop('_flashes', None)
     return render_template('new-user-registration-system.html', form_data={})
 
+
+
 def valid_user(username, password):
     conn = get_db()
     c = conn.cursor()
@@ -246,6 +250,8 @@ def valid_user(username, password):
             'pincode': user['pincode']
         }
     return None
+
+
 
 @app.route('/user-login', methods=['GET', 'POST'])
 def user_login():
@@ -264,6 +270,8 @@ def user_login():
     response.headers['Pragma'] = 'no-cache'
     response.headers['Expires'] = '0'
     return response
+
+
 
 def get_user_from_db(username):
     conn = get_db()
@@ -1157,6 +1165,10 @@ if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5050))
     print(f" * Server starting on http://127.0.0.1:{port}")
     app.run(debug=True, host='0.0.0.0', port=port)
+
+
+
+
 
 
 

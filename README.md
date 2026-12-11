@@ -1,4 +1,4 @@
-# 🚗 Car Parking Management System (DBMS Project)
+# 🚗 ParkUS — Smart Car Parking Management System (DBMS Project)
 
 A complete **Database Management System (DBMS)** project built with **Python Flask** and **MySQL Server (Localhost)**. 
 

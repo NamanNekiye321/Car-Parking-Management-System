@@ -1,6 +1,8 @@
 -- ==============================================================================
+
 -- Car Parking Management System - MySQL Database Schema & Seed Data
 -- ==============================================================================
+
 -- Architecture Overview:
 --  1. `admin`            : Administrator credentials for managing lots and viewing stats.
 --  2. `users`            : Registered customers/users.
@@ -55,6 +57,8 @@ CREATE TABLE IF NOT EXISTS users (
 -- ------------------------------------------------------------------------------
 -- 3. Parking Lots Table (Facilities / Malls)
 -- ------------------------------------------------------------------------------
+
+
 CREATE TABLE IF NOT EXISTS parking_lots (
     id INT AUTO_INCREMENT PRIMARY KEY,
     location_name VARCHAR(150) NOT NULL,
@@ -63,6 +67,7 @@ CREATE TABLE IF NOT EXISTS parking_lots (
     price_per_hour DECIMAL(10, 2) NOT NULL,
     max_spots INT NOT NULL
 );
+
 
 -- ------------------------------------------------------------------------------
 -- 4. Parking Slots Table (Individual parking spaces within a lot)
