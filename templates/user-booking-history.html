@@ -15,7 +15,8 @@
 <body>
   <div class="user-summery">
     <div class="sidebar">
-      <h2>User Dashboard</h2>
+      <h2 style="width: 100%;">ParkUS</h2>
+      <div style="font-size: 12px; font-weight: 500; opacity: 0.78; text-align: center; width: 100%; margin-top: -32px; margin-bottom: 28px; letter-spacing: 1px; text-transform: uppercase;">User Portal</div>
       <nav>
         <a href="{{ url_for('user_booking', username=user['username']) }}">Home</a>
         <a href="{{ url_for('user_booking_history', username=user['username']) }}">Booking History</a>
